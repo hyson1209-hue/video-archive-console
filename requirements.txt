@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-multipart
+openai
+chromadb
+pyyaml
+python-dotenv
+httpx

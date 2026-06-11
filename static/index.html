@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영상 아카이브 콘솔</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-title">
+    <span class="rec-dot"></span>
+    <h1>영상 아카이브 <em>콘솔</em></h1>
+  </div>
+  <p class="masthead-sub">UPLOAD · ANALYZE · SEARCH — AI 분석 파이프라인</p>
+  <div class="head-btns">
+    <button type="button" id="db-btn" class="monitor-btn" title="SQLite 테이블 직접 조회">▦ DB 뷰</button>
+    <button type="button" id="metrics-btn" class="monitor-btn" title="평가지표 대시보드">📊 지표</button>
+  </div>
+</header>
+
+<main>
+  <!-- ① 업로드 -->
+  <section class="panel" id="upload-panel">
+    <h2><span class="panel-no">01</span> 업로드</h2>
+    <div class="drop-zone" id="drop-zone">
+      <input type="file" id="file-input" multiple accept="video/*" hidden>
+      <p class="drop-main">영상 파일을 끌어다 놓거나 <button type="button" class="link-btn" id="browse-btn">찾아보기</button></p>
+      <p class="drop-sub">여러 개 선택 가능 · 업로드 즉시 분석 대기열에 추가됩니다</p>
+    </div>
+    <ul id="upload-list" class="upload-list"></ul>
+  </section>
+
+  <!-- ② 영상 목록 -->
+  <section class="panel" id="videos-panel">
+    <h2><span class="panel-no">02</span> 아카이브 <span id="video-count" class="count-chip"></span></h2>
+    <div id="video-list" class="video-list">
+      <p class="empty">아직 등록된 영상이 없습니다.</p>
+    </div>
+  </section>
+
+  <!-- ③ 검색 -->
+  <section class="panel" id="search-panel">
+    <h2><span class="panel-no">03</span> 검색</h2>
+    <form id="search-form" class="search-bar">
+      <input type="search" id="search-q" placeholder="예: 담배 피우는 장면 찾아줘" autocomplete="off">
+      <select id="search-mode" title="검색 모드">
+        <option value="hybrid">하이브리드</option>
+        <option value="keyword">키워드</option>
+        <option value="vector">벡터</option>
+        <option value="filter">필터</option>
+      </select>
+      <button type="submit" class="primary-btn">검색</button>
+    </form>
+    <div class="filter-row" id="filter-row">
+      <select id="filter-video"><option value="">전체 영상</option></select>
+      <select id="filter-type">
+        <option value="">자막+장면</option>
+        <option value="transcript">자막만</option>
+        <option value="scene">장면만</option>
+      </select>
+    </div>
+    <div id="search-meta" class="search-meta"></div>
+    <div id="search-results" class="results"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영상 모니터 — 영상 아카이브</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-title">
+    <span class="rec-dot"></span>
+    <h1>영상 <em>모니터</em></h1>
+    <span id="vw-name" class="mon-clock"></span>
+  </div>
+  <p class="masthead-sub" id="vw-sub">VIDEO MONITOR — 검색 히트 · 금칙 마커</p>
+</header>
+
+<main class="viewer-main">
+  <section class="panel">
+    <video id="vw-video" controls preload="metadata"></video>
+
+    <div class="vt" id="vt">
+      <div class="vt-track" id="vt-track">
+        <div class="vt-playhead" id="vt-playhead"></div>
+      </div>
+      <div class="vt-scale"><span>00:00</span><span id="vt-end">--:--</span></div>
+      <div class="vt-legend">
+        <span class="mt-legend"><i style="background:var(--amber)"></i>둘 다</span>
+        <span class="mt-legend"><i style="background:var(--blue)"></i>키워드</span>
+        <span class="mt-legend"><i style="background:var(--green)"></i>벡터</span>
+        <span class="mt-legend"><i style="background:var(--red)"></i>금칙</span>
+      </div>
+    </div>
+
+    <div id="vw-query" class="search-meta"></div>
+    <div id="vw-list" class="vw-list"></div>
+  </section>
+</main>
+
+<script src="/viewer.js"></script>
+</body>
+</html>

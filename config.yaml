@@ -1,0 +1,43 @@
+models:
+  chat: gpt-5.5
+  transcribe: whisper-1
+  embedding: text-embedding-3-small
+
+pipeline:
+  frame_interval_sec: 10
+  max_frames: 120
+  frames_per_vision_call: 5
+  audio_chunk_sec: 600
+
+search:
+  candidate_pool: 50
+  rrf_k: 60
+  weight_keyword: 1.0
+  weight_vector: 1.0
+
+# 금칙 카테고리 — 근거: 방송심의에_관한_규정.md (방송통신심의위원회규칙 제123호)
+prohibited_categories:
+  - name: 흡연
+    description: 담배, 전자담배 등 흡연 장면 또는 흡연 도구 노출. 미화·조장 여부에 특히 주의
+    legal_basis: 제28조(건전성), 제45조④(어린이·청소년 흡연·음주 장면 금지)
+  - name: 음주
+    description: 주류 섭취 장면 또는 주류 제품의 두드러진 노출. 미화·조장 여부에 특히 주의
+    legal_basis: 제28조(건전성), 제27조1호(음주 출연자의 불쾌한 언행)
+  - name: 폭력
+    description: 물리적 폭력, 무기 사용, 상해·신체 훼손, 가학적·잔혹한 묘사
+    legal_basis: 제36조(폭력묘사), 제36조의2(가학적·피학적 묘사), 제37조(충격·혐오감)
+  - name: 선정성
+    description: 성적 맥락의 노출·행위, 신체의 부적절한 노출 또는 과도한 부각
+    legal_basis: 제35조(성표현), 제27조3·4호(품위 유지), 제30조⑤(양성평등)
+  - name: 브랜드 노출
+    description: 특정 상표·로고·상품명의 의도적이고 두드러진 노출 또는 반복 노출 (광고효과)
+    legal_basis: 제46조(광고효과), 제47조(간접광고)
+  - name: 욕설
+    description: 자막/음성 내 비속어, 무음·비프음·모자이크 처리된 욕설 표현 포함
+    legal_basis: 제27조2호(품위 유지), 제51조(방송언어)
+  - name: 약물
+    description: 마약류·환각제 등의 사용 묘사, 약물 사용 방법의 구체적 묘사
+    legal_basis: 제38조(범죄 및 약물묘사)
+  - name: 자살 묘사
+    description: 자살 장면의 직접 묘사, 자살 수단·방법의 구체적 묘사
+    legal_basis: 제38조의2(자살묘사)
